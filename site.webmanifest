@@ -1,0 +1,13 @@
+{
+  "name": "CASA LUCHIA Guest House",
+  "short_name": "CASA LUCHIA",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#182218",
+  "theme_color": "#182014",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
