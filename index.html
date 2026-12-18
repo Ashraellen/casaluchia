@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#190e0c">
+  <meta name="description" content="CASA LUCHIA. Website coming soon.">
+  <title>CASA LUCHIA</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #190e0c;
+      color: #ffdfb6;
+      font: 100% Georgia, 'Times New Roman', serif;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      padding: clamp(1.2rem, 5vw, 4rem);
+      background:
+        radial-gradient(ellipse at 50% 49%, #6f3022 0%, #3b1a15 36%, transparent 76%),
+        linear-gradient(155deg, #261310, #150c0b 74%);
+    }
+
+    main {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: calc(100svh - 2 * clamp(1.2rem, 5vw, 4rem));
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      padding: 2rem 0.75rem;
+      border: 1px solid #c693694d;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 9.1vw, 9.6rem);
+      font-weight: normal;
+      letter-spacing: 0.075em;
+      line-height: 1.08;
+      text-wrap: balance;
+      text-shadow: 0 0 0.28em #ff9a5899;
+    }
+
+    p {
+      margin: clamp(1.1rem, 3vw, 2.4rem) 0 0;
+      color: #e7b891;
+      font: 500 0.7rem/1.5 system-ui, sans-serif;
+      letter-spacing: 0.33em;
+      text-transform: uppercase;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      h1 { animation: light 4.8s ease-in-out infinite; }
+    }
+
+    @keyframes light {
+      0%, 100% { opacity: 1; text-shadow: 0 0 0.32em #ff9a58b3, 0 0 0.9em #df653d55; }
+      48% { opacity: 0.72; text-shadow: 0 0 0.08em #ff9a5844; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CASA LUCHIA</h1>
+    <p>Coming soon</p>
+  </main>
+</body>
+</html>
