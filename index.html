@@ -3,74 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#190e0c">
-  <meta name="description" content="CASA LUCHIA. Website coming soon.">
-  <title>CASA LUCHIA</title>
+  <meta name="theme-color" content="#182014">
+  <meta name="description" content="CASA LUCHIA Guest House. Stay · Relax · Enjoy. Website coming soon.">
+  <title>CASA LUCHIA Guest House</title>
   <style>
     :root {
       color-scheme: dark;
-      background: #190e0c;
-      color: #ffdfb6;
-      font: 100% Georgia, 'Times New Roman', serif;
+      color: #ffeccc;
+      background: #182014;
+      font: 100% system-ui, sans-serif;
     }
 
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      margin: 0;
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    .hero {
+      position: relative;
       display: grid;
       place-items: center;
-      padding: clamp(1.2rem, 5vw, 4rem);
-      background:
-        radial-gradient(ellipse at 50% 49%, #6f3022 0%, #3b1a15 36%, transparent 76%),
-        linear-gradient(155deg, #261310, #150c0b 74%);
+      min-height: 100vh;
+      min-height: 100svh;
+      isolation: isolate;
+      padding: 3rem 1rem 5rem;
     }
 
-    main {
-      box-sizing: border-box;
+    .hero::after, .scene {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      min-height: calc(100svh - 2 * clamp(1.2rem, 5vw, 4rem));
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .scene { z-index: -2; object-fit: cover; object-position: 54% center; }
+
+    .hero::after {
+      content: '';
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 50% 50%, #080b05a3, #080b0526 51%, transparent 76%),
+        linear-gradient(to top, #0d100ac2, transparent 26%);
+    }
+
+    .sign {
       display: grid;
-      place-content: center;
       justify-items: center;
-      padding: 2rem 0.75rem;
-      border: 1px solid #c693694d;
+      width: min(100%, 55rem);
       text-align: center;
+      text-shadow: 0 2px 12px #080a05;
+      --gold: #f5ca83;
+    }
+
+    .crest, .subtitle { display: flex; align-items: center; gap: 0.6em; }
+
+    .crest::before, .crest::after, .subtitle::before, .subtitle::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .crest { width: min(12rem, 42%); align-items: end; color: var(--gold); }
+
+    .door {
+      position: relative;
+      display: block;
+      width: clamp(2.15rem, 3.8vw, 3.7rem);
+      aspect-ratio: 0.83;
+      border: 0.14rem solid currentColor;
+      border-radius: 50% 50% 0 0 / 41% 41% 0 0;
+    }
+
+    .door::before {
+      content: '';
+      position: absolute;
+      inset: 0.22rem 0.26rem 0;
+      border: 1px solid currentColor;
+      border-radius: inherit;
+    }
+
+    .door::after {
+      content: '';
+      position: absolute;
+      inset: 0.39rem 47% -0.12rem 0.43rem;
+      border-radius: 72% 5% 0 0 / 36% 0 0 0;
+      background: radial-gradient(circle at 75% 64%, #4f371c 0 1px, transparent 2px), currentColor;
+      transform: skewY(10deg);
     }
 
     h1 {
-      margin: 0;
-      font-size: clamp(1.9rem, 9.1vw, 9.6rem);
-      font-weight: normal;
-      letter-spacing: 0.075em;
-      line-height: 1.08;
-      text-wrap: balance;
-      text-shadow: 0 0 0.28em #ff9a5899;
+      margin: 0.16em 0 0.07em;
+      color: #ffda97;
+      font: 400 clamp(1.86rem, 4.65vw, 5.2rem)/1 Georgia, 'Times New Roman', serif;
+      letter-spacing: 0.115em;
+      text-indent: 0.115em;
     }
 
-    p {
-      margin: clamp(1.1rem, 3vw, 2.4rem) 0 0;
-      color: #e7b891;
-      font: 500 0.7rem/1.5 system-ui, sans-serif;
-      letter-spacing: 0.33em;
+    .subtitle, .motto, .status {
+      margin: 0;
+      font-size: clamp(0.66rem, 1.34vw, 1.32rem);
+      font-weight: 450;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      h1 { animation: light 4.8s ease-in-out infinite; }
+    .subtitle { width: min(93%, 35rem); white-space: nowrap; }
+
+    .flag {
+      width: clamp(2.65rem, 4.1vw, 4.5rem);
+      height: 3px;
+      margin: 0.58rem 0 0.72rem;
+      background: linear-gradient(90deg, #399a68 33.33%, #fbefd5 33.33% 66.66%, #bd5149 66.66%);
     }
 
-    @keyframes light {
-      0%, 100% { opacity: 1; text-shadow: 0 0 0.32em #ff9a58b3, 0 0 0.9em #df653d55; }
-      48% { opacity: 0.72; text-shadow: 0 0 0.08em #ff9a5844; }
+    .motto { font-size: clamp(0.62rem, 1.18vw, 1.11rem); }
+
+    .status {
+      position: absolute;
+      inset-inline: 1rem;
+      bottom: max(1.65rem, env(safe-area-inset-bottom));
+      font-size: 0.67rem;
+      text-align: center;
+      text-shadow: 0 2px 8px #000;
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      .scene { object-position: 68% center; }
+      .hero::after {
+        background: linear-gradient(transparent 22%, #0a0c07b3 45% 59%, transparent 77%, #0a0c07ad);
+      }
+      h1 { font-size: clamp(1.86rem, 7.4vw, 4.1rem); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      h1 { animation: glow 5.6s ease-in-out infinite; }
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 2px 12px #080a05, 0 0 0.23em #ffc16a91; }
+      50% { color: #f3c477; text-shadow: 0 2px 12px #080a05, 0 0 0.035em #ffb05740; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>CASA LUCHIA</h1>
-    <p>Coming soon</p>
+  <main class="hero">
+    <img class="scene" src="garden.jpg" alt="" width="1672" height="941" fetchpriority="high">
+    <div class="sign">
+      <div class="crest" aria-hidden="true"><span class="door"></span></div>
+      <h1>CASA LUCHIA</h1>
+      <p class="subtitle">Guest House</p>
+      <div class="flag" aria-hidden="true"></div>
+      <p class="motto">Stay · Relax · Enjoy</p>
+    </div>
+    <p class="status">Website coming soon</p>
   </main>
 </body>
 </html>
